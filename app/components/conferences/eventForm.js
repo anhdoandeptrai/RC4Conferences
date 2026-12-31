@@ -4,6 +4,7 @@ import {
   Toast,
 } from "react-bootstrap";
 import { EventImage } from "./display/EventImage";
+import { EventLocation } from "./create/EventLocation";
 
 export const EventForm = ({ handleChange, handleImageChange, intialValues, ticket , handleSwitch, handlePublicSwitch, isPublic }) => {
   
@@ -109,6 +110,11 @@ export const EventForm = ({ handleChange, handleImageChange, intialValues, ticke
           placeholder="Quantity"
         />
       </InputGroup>
+      <EventLocation
+        isOnline={intialValues.online !== false}
+        locationName={intialValues["location-name"] || ""}
+        onChange={handleChange}
+      />
       <Form.Group className="mb-3" controlId="formBasicCheckbox">
         <Form.Check onChange={handlePublicSwitch} checked={isPublic} type="checkbox" label="Make this event public (Role-based access not required)" />
       </Form.Group>
